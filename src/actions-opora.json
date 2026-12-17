@@ -1,0 +1,23 @@
+[
+  {"type":"click","selector":"footer [data-cookie-settings]"},
+  {"type":"assert","selector":"#cookieBanner","property":"aria-hidden","equals":"false"},
+  {"type":"click","selector":"#cookieDecline"},
+  {"type":"assert","selector":"#cookieBanner","property":"aria-hidden","equals":"true"},
+  {"type":"click","selector":"[data-filter=\"beard\"]"},
+  {"type":"click","selector":"[data-work-card][data-work-master=\"veres\"]"},
+  {"type":"assert","selector":"#workTitle","property":"text","equals":"Королевское бритьё"},
+  {"type":"click","selector":"#workBook"},
+  {"type":"assert","selector":"#sumTotal","property":"text","equals":"2\u00a0100 ₽"},
+  {"type":"click","selector":"[data-pick-service=\"shave\"]"},
+  {"type":"click","selector":"#dateOptions .date-btn"},
+  {"type":"click","selector":"#timeOptions .slot"},
+  {"type":"assert","selector":"#sumMaster","property":"text","equals":"Антон Верес · Топ-барбер"},
+  {"type":"fill","selector":"#clientName","value":"Глеб"},
+  {"type":"fill","selector":"#clientPhone","value":"9991234567"},
+  {"type":"click","selector":"#consent"},
+  {"type":"click","selector":"#bookSubmit"},
+  {"type":"assert","selector":"#successName","property":"text","equals":"Глеб"},
+  {"type":"click","selector":"#bookAgain"},
+  {"type":"click","selector":"footer [data-legal=\"cookies\"]"},
+  {"type":"click","selector":"#legalClose"}
+]

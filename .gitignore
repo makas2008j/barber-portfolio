@@ -1,0 +1,5 @@
+.office-verify/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

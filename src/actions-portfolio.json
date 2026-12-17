@@ -1,0 +1,10 @@
+[
+  {"type":"assert","selector":"[data-filter=\"all\"]","property":"aria-pressed","equals":"true"},
+  {"type":"click","selector":"[data-filter=\"indie\"]"},
+  {"type":"assert","selector":"[data-filter=\"indie\"]","property":"aria-pressed","equals":"true"},
+  {"type":"assert","selector":"[data-filter=\"all\"]","property":"aria-pressed","equals":"false"},
+  {"type":"click","selector":"[data-filter=\"looker\"]"},
+  {"type":"assert","selector":"[data-filter=\"looker\"]","property":"aria-pressed","equals":"true"},
+  {"type":"click","selector":"[data-filter=\"all\"]"},
+  {"type":"assert","selector":"[data-filter=\"all\"]","property":"aria-pressed","equals":"true"}
+]

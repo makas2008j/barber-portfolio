@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Portfolio — 6 сайтов для барбершопов: Looker Street, БРИТВА, ОПОРА, КОНТУР</title>
+<meta name="description" content="Портфолио сайтов для барбершопов: три концепта сети Looker Street и три независимых бренда — БРИТВА, ОПОРА, КОНТУР. Онлайн-запись, цены, примеры работ, адаптив.">
+<meta name="theme-color" content="#f3efe6">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#f3efe6;--white:#fffdf8;--ink:#111214;--ink-2:#23252b;--muted:#62646c;--line:rgba(17,18,20,.16);--orange:#ff5a2f;--blue:#2c46e8;--lime:#c9ef2e;--display:"Arial Black","Segoe UI Black",Arial,sans-serif;--body:"Segoe UI",Arial,sans-serif;--wrap:1240px}
+html{scroll-behavior:smooth;scroll-padding-top:8px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 18px;font-weight:700;z-index:2000;border-radius:0 0 12px 0}
+.skip-link:focus{left:0;top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--ink);border-radius:999px;padding:14px 24px;font-weight:800;font-size:14px;line-height:1.15;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;box-shadow:4px 4px 0 var(--ink);background:var(--white);color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-primary{background:var(--orange);color:var(--ink)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn-ghost{background:transparent;box-shadow:none}
+.btn-ghost:hover{background:var(--white);box-shadow:4px 4px 0 var(--ink)}
+.btn-sm{padding:9px 17px;font-size:12px;box-shadow:3px 3px 0 var(--ink)}
+.btn-sm:hover{box-shadow:5px 5px 0 var(--ink)}
+
+.site-header{position:sticky;top:0;z-index:900;background:rgba(243,239,230,.95);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.header-inner{display:flex;align-items:center;gap:24px;min-height:76px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+.logo-mark{display:grid;place-items:center;width:40px;height:40px;background:var(--ink);color:var(--lime);font-family:var(--display);font-weight:900;font-size:15px;border-radius:11px;transform:rotate(-4deg)}
+.logo-text{font-family:var(--display);font-weight:900;font-size:13px;line-height:1.08;letter-spacing:-.01em;text-transform:uppercase}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:999px}
+.nav a:hover{background:var(--white)}
+.nav a.is-active{background:var(--ink);color:var(--paper)}
+.menu-toggle{display:none;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:12px}
+
+.hero{padding:58px 0 74px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 8%,rgba(44,70,232,.12),transparent 28%),var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:0 0 24px}
+.hero-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,5.2vw,74px);line-height:.98;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 22px}
+.hero h1 span{display:inline-block;background:var(--blue);color:#fff;padding:0 10px 4px;border-radius:8px;transform:rotate(-1.5deg);box-shadow:5px 5px 0 var(--ink)}
+.hero-lead{max-width:53ch;color:#3b3d44;font-size:18px;margin:0 0 30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.hero-stats{display:flex;flex-wrap:wrap;list-style:none;padding:20px 0 0;margin:0;border-top:2px solid var(--ink)}
+.hero-stats li{padding-right:24px;margin-right:24px;border-right:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero-stats li:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-stats b{display:block;font-family:var(--display);font-weight:900;font-size:28px;line-height:1;color:var(--ink);letter-spacing:-.03em;margin-bottom:4px}
+.hero-stack{position:relative;height:560px;min-width:0}
+.stack-card{position:absolute;display:block;width:63%;background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:7px 7px 38px;text-decoration:none;box-shadow:8px 8px 0 var(--ink);transition:transform .25s ease,z-index 0s}
+.stack-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-radius:10px;border:1.5px solid var(--ink)}
+.stack-card span{position:absolute;left:14px;bottom:9px;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:-.01em;text-transform:uppercase}
+.stack-card:hover{transform:rotate(0deg) translateY(-6px) scale(1.02);z-index:5}
+.stack-1{left:0;top:12px;transform:rotate(-5deg);z-index:1}
+.stack-2{right:0;top:44px;transform:rotate(4deg);z-index:2}
+.stack-3{left:16%;bottom:0;transform:rotate(-1.5deg);z-index:3}
+.hero-badge{position:absolute;right:4%;bottom:8%;z-index:4;width:106px;height:106px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:900;font-size:30px;line-height:.86;transform:rotate(8deg);box-shadow:4px 4px 0 var(--ink);padding-top:4px}
+.hero-badge small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;margin-top:2px}
+
+.section{padding:88px 0;position:relative}
+.section-white{background:var(--white);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:38px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.kicker::before{content:"";width:24px;height:3px;background:var(--orange);border-radius:3px}
+.section-title{font-family:var(--display);font-weight:900;font-size:clamp(32px,4.2vw,56px);line-height:1.02;letter-spacing:-.035em;text-transform:uppercase;margin:0}
+.section-note{max-width:36ch;margin:0;color:var(--muted);font-size:15px}
+
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+.filter-btn{background:transparent;border:2px solid var(--ink);border-radius:999px;padding:9px 17px;font-weight:800;font-size:13px;color:var(--ink)}
+.filter-btn:hover{background:var(--paper)}
+.filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.work{--accent:#ff5a2f;display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);transition:transform .2s ease,box-shadow .2s ease;min-width:0}
+.work:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.work-media{position:relative;display:block;background:var(--ink);border-bottom:2px solid var(--ink);overflow:hidden}
+.work-media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:transform .5s ease}
+.work:hover .work-media img{transform:scale(1.035)}
+.work-open{position:absolute;right:14px;bottom:14px;background:var(--accent);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
+.work-index{position:absolute;left:14px;top:14px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-family:var(--display);font-weight:900;font-size:12px}
+.work-body{padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.work-meta-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.work-cat{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px}
+.work-place{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.work h3{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.2vw,30px);line-height:1.08;letter-spacing:-.03em;text-transform:uppercase;margin:0}
+.work-desc{margin:0;font-size:15px;line-height:1.55;color:#45474e;flex:1}
+.work-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:2px 0 0}
+.work-tags li{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;color:#45474e}
+.work-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:14px;border-top:2px dashed var(--line)}
+.work-link{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:10px 17px;font-weight:800;font-size:13px;text-decoration:none}
+.work-link:hover{background:var(--accent);color:var(--ink)}
+.work-note{font-size:11px;font-weight:700;color:var(--muted);text-align:right;line-height:1.35}
+
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feature{background:var(--white);border:2px solid var(--ink);border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:5px 5px 0 var(--ink)}
+.feature-num{font-family:var(--display);font-weight:900;font-size:32px;line-height:1;letter-spacing:-.04em;color:var(--orange)}
+.feature:nth-child(2) .feature-num{color:var(--blue)}
+.feature:nth-child(3) .feature-num{color:#1d6b4f}
+.feature:nth-child(4) .feature-num{color:#8b1f2c}
+.feature h3{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.15;letter-spacing:-.02em;text-transform:uppercase;margin:2px 0 0}
+.feature p{margin:0;font-size:14px;line-height:1.55;color:#4d4f57}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-copy p{font-size:16px;color:#3f4148;margin:0 0 16px;max-width:56ch}
+.about-copy p b{color:var(--ink)}
+.stack-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 0}
+.stack-chips li{background:var(--ink);color:var(--paper);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700}
+.stack-chips li:nth-child(2n){background:var(--white);color:var(--ink);border:2px solid var(--ink)}
+.about-board{background:var(--ink);color:var(--paper);border-radius:26px;padding:28px 26px;box-shadow:8px 8px 0 var(--orange);min-width:0}
+.about-board h3{font-family:var(--display);font-weight:900;font-size:22px;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 8px;color:var(--lime)}
+.about-board p{font-size:14px;color:#c9cbd2;margin:0 0 18px}
+.about-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.about-list li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(243,239,230,.2);font-size:14px}
+.about-list li span:first-child{color:#9da0a8}
+.about-list li strong{font-weight:700;text-align:right}
+
+.contact{background:var(--orange);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:76px 0}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.contact h2{font-family:var(--display);font-weight:900;font-size:clamp(32px,4.4vw,58px);line-height:1.02;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 12px}
+.contact p{margin:0;font-size:16px;color:#2c1c15;max-width:52ch;font-weight:600}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+
+.site-footer{background:var(--ink);color:var(--paper);padding:52px 0 34px}
+.footer-grid{display:grid;grid-template-columns:1.3fr .8fr .8fr;gap:36px}
+.footer-brand .logo-mark{background:var(--lime);color:var(--ink)}
+.footer-brand .logo-text{color:var(--paper)}
+.footer-brand p{max-width:36ch;color:#a9abb2;font-size:14px;margin:14px 0 0}
+.footer-col h4{font-family:var(--display);font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 12px;color:var(--lime)}
+.footer-col a{display:block;font-size:14px;color:#c9cbd2;text-decoration:none;margin:0 0 8px}
+.footer-col a:hover{color:var(--lime)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(243,239,230,.2);margin-top:36px;padding-top:18px;font-size:12px;color:#8d9098}
+.footer-bottom p{margin:0}
+
+@media (max-width:1100px){
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stack{height:500px}
+}
+@media (max-width:940px){
+  .wrap{padding:0 20px}
+  .header-inner{gap:12px;min-height:70px}
+  .menu-toggle{display:inline-flex;margin-left:auto}
+  .nav{position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:2px solid var(--ink);display:none;flex-direction:column;align-items:stretch;gap:4px;padding:10px 20px 16px}
+  .nav.is-open{display:flex}
+  .nav a{padding:12px 14px;border-radius:14px}
+  .header-cta{display:none}
+  .hero{padding:40px 0 54px}
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .hero-stack{max-width:540px;width:100%;margin:0 auto;height:470px}
+  .section{padding:66px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .works-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:30px}
+  .contact-grid{grid-template-columns:1fr;gap:24px}
+  .contact-actions{justify-content:flex-start}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1 / -1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 15px}
+  .logo-text{font-size:11px}
+  .hero h1{font-size:clamp(35px,10.4vw,48px)}
+  .hero-lead{font-size:16px}
+  .hero-actions .btn{flex:1 1 auto}
+  .hero-stats li{padding-right:13px;margin-right:13px;font-size:9px}
+  .hero-stats b{font-size:23px}
+  .hero-stack{height:360px}
+  .stack-card{padding:5px 5px 30px;border-radius:12px;box-shadow:5px 5px 0 var(--ink)}
+  .stack-card span{left:9px;bottom:7px;font-size:10px}
+  .hero-badge{width:82px;height:82px;font-size:23px;right:0;bottom:2%}
+  .hero-badge small{font-size:7px}
+  .section{padding:54px 0}
+  .section-title{font-size:clamp(27px,7.8vw,36px)}
+  .work-body{padding:17px 15px 16px}
+  .work h3{font-size:22px}
+  .work-actions{flex-direction:column;align-items:stretch}
+  .work-link{justify-content:center}
+  .work-note{text-align:left}
+  .features-grid{grid-template-columns:1fr}
+  .contact{padding:54px 0}
+  .contact-actions .btn{flex:1 1 auto}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Barber Portfolio — на главную">
+      <span class="logo-mark" aria-hidden="true">B/</span>
+      <span class="logo-text">Barber<br>Portfolio</span>
+    </a>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="siteNav">Меню</button>
+    <nav class="nav" id="siteNav" aria-label="Основная навигация">
+      <a href="#works">Работы</a>
+      <a href="#features">Что внутри</a>
+      <a href="#about">Подход</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#works">Смотреть работы</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-eyebrow"><i aria-hidden="true"></i> Портфолио · сайты для барбершопов · 2026</p>
+        <h1 id="hero-title">Сайты, в которые <span>заходят</span> по делу.</h1>
+        <p class="hero-lead">Шесть концептов для барбершопов: три сайта сети Looker Street и три независимых бренда — БРИТВА, ОПОРА и КОНТУР. Разные характеры, общий уровень внимания к деталям.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">Открыть работы</a>
+          <a class="btn btn-ghost" href="#about">Как это сделано</a>
+        </div>
+        <ul class="hero-stats" aria-label="Цифры портфолио">
+          <li><b>06</b> сайтов</li>
+          <li><b>04</b> бренда</li>
+          <li><b>11</b> адресов</li>
+          <li><b>21</b> мастер</li>
+        </ul>
+      </div>
+      <div class="hero-stack" aria-label="Превью независимых проектов">
+        <a class="stack-card stack-1" href="sites/britva.html" target="_blank" rel="noopener">
+          <img src="assets/preview-britva.jpg" width="1200" height="750" alt="Превью сайта барбершопа БРИТВА">
+          <span>БРИТВА</span>
+        </a>
+        <a class="stack-card stack-2" href="sites/opora.html" target="_blank" rel="noopener">
+          <img src="assets/preview-opora.jpg" width="1200" height="750" alt="Превью сайта барбершопа ОПОРА">
+          <span>ОПОРА</span>
+        </a>
+        <a class="stack-card stack-3" href="sites/kontur.html" target="_blank" rel="noopener">
+          <img src="assets/preview-kontur.jpg" width="1200" height="750" alt="Превью сайта барбершопа КОНТУР">
+          <span>КОНТУР</span>
+        </a>
+        <div class="hero-badge" aria-hidden="true">6<small>концептов</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Портфолио</p>
+          <h2 class="section-title" id="works-title">Шесть работ</h2>
+        </div>
+        <p class="section-note">Нажми «Открыть сайт» — каждый концепт живёт на отдельной странице: с ценами, примерами работ и онлайн-записью.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр проектов">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все · 6</button>
+        <button type="button" class="filter-btn" data-filter="looker" aria-pressed="false">Looker Street · 3</button>
+        <button type="button" class="filter-btn" data-filter="indie" aria-pressed="false">Независимые бренды · 3</button>
+      </div>
+      <div class="works-grid">
+        <article class="work" data-cat="looker" style="--accent:#c9ef2e">
+          <div class="work-media">
+            <img src="assets/preview-looker-1.jpg" width="1200" height="750" alt="Превью сайта Looker Street в кислотно-уличном стиле">
+            <span class="work-index">01</span>
+            <a class="work-open" href="sites/looker-street-1-lime.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-top"><span class="work-cat">Looker Street</span><span class="work-place">4 адреса · 8 мастеров</span></div>
+            <h3>Уличный максимализм</h3>
+            <p class="work-desc">Кислотный лайм, крупная типографика и прямой посыл: «Наша цель — твоя голова». Галерея работ, прайс, мастера и запись в одном длинном скролле.</p>
+            <ul class="work-tags"><li>Кислотный стиль</li><li>Онлайн-запись</li><li>Примеры работ</li><li>Cookie и политики</li></ul>
+            <div class="work-actions">
+              <a class="work-link" href="sites/looker-street-1-lime.html" target="_blank" rel="noopener">Открыть сайт →</a>
+              <span class="work-note">Главный файл · адаптив 390/1440</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="looker" style="--accent:#c39c63">
+          <div class="work-media">
+            <img src="assets/preview-looker-2.jpg" width="1200" height="750" alt="Превью сайта Looker Street в стиле барбер-ателье">
+            <span class="work-index">02</span>
+            <a class="work-open" href="sites/looker-street-2-atelier.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-top"><span class="work-cat">Looker Street</span><span class="work-place">4 адреса · 8 мастеров</span></div>
+            <h3>Барбер-ателье</h3>
+            <p class="work-desc">Тёмный эспрессо, латунь и журнальная сетка. Премиальная подача с фразой «Ты не прохожий. Ты — проект» и спокойным прайс-листом.</p>
+            <ul class="work-tags"><li>Premium editorial</li><li>Латунь и серифы</li><li>Онлайн-запись</li><li>Политики</li></ul>
+            <div class="work-actions">
+              <a class="work-link" href="sites/looker-street-2-atelier.html" target="_blank" rel="noopener">Открыть сайт →</a>
+              <span class="work-note">Журнальная сетка · адаптив 390/1440</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="looker" style="--accent:#2c46e8">
+          <div class="work-media">
+            <img src="assets/preview-looker-3.jpg" width="1200" height="750" alt="Превью светлого сайта Looker Street в районном стиле">
+            <span class="work-index">03</span>
+            <a class="work-open" href="sites/looker-street-3-neighbor.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-top"><span class="work-cat">Looker Street</span><span class="work-place">4 адреса · 8 мастеров</span></div>
+            <h3>Районный барбершоп</h3>
+            <p class="work-desc">Светлая дружелюбная концепция с записью-визардом в четыре шага и слоганом «Голова в порядке — жизнь в порядке». Ближе к соседу, чем к пафосу.</p>
+            <ul class="work-tags"><li>Запись-визард</li><li>Яркие карточки</li><li>Карта-схема</li><li>Онлайн-запись</li></ul>
+            <div class="work-actions">
+              <a class="work-link" href="sites/looker-street-3-neighbor.html" target="_blank" rel="noopener">Открыть сайт →</a>
+              <span class="work-note">4 шага записи · адаптив 390/1440</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="indie" style="--accent:#2f6bff">
+          <div class="work-media">
+            <img src="assets/preview-britva.jpg" width="1200" height="750" alt="Превью тёмного сайта барбершопа БРИТВА">
+            <span class="work-index">04</span>
+            <a class="work-open" href="sites/britva.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-top"><span class="work-cat">БРИТВА</span><span class="work-place">3 точки · 5 мастеров</span></div>
+            <h3>Индустриальный электрик</h3>
+            <p class="work-desc">Тёмная сетка, электрический синий и оранжевый, жёсткие формы. Для тех, кто ценит прямоту и слоган «Без лишних слов».</p>
+            <ul class="work-tags"><li>Индустриальный стиль</li><li>3 адреса</li><li>Онлайн-запись</li><li>Примеры работ</li></ul>
+            <div class="work-actions">
+              <a class="work-link" href="sites/britva.html" target="_blank" rel="noopener">Открыть сайт →</a>
+              <span class="work-note">Независимый бренд · адаптив 390/1440</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="indie" style="--accent:#c18a4e">
+          <div class="work-media">
+            <img src="assets/preview-opora.jpg" width="1200" height="750" alt="Превью тёплого сайта барбершопа ОПОРА">
+            <span class="work-index">05</span>
+            <a class="work-open" href="sites/opora.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-top"><span class="work-cat">ОПОРА</span><span class="work-place">2 адреса · 4 мастера</span></div>
+            <h3>Тёплое ремесло</h3>
+            <p class="work-desc">Лесной зелёный, сливки и медь, крупная антиква. Спокойный премиум для мастерской, где форма держится на опоре.</p>
+            <ul class="work-tags"><li>Ремесленный премиум</li><li>2 адреса</li><li>Онлайн-запись</li><li>Журнальная типографика</li></ul>
+            <div class="work-actions">
+              <a class="work-link" href="sites/opora.html" target="_blank" rel="noopener">Открыть сайт →</a>
+              <span class="work-note">Независимый бренд · адаптив 390/1440</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="indie" style="--accent:#f2b83f">
+          <div class="work-media">
+            <img src="assets/preview-kontur.jpg" width="1200" height="750" alt="Превью яркого сайта барбершопа КОНТУР">
+            <span class="work-index">06</span>
+            <a class="work-open" href="sites/kontur.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-top"><span class="work-cat">КОНТУР</span><span class="work-place">2 адреса · 4 мастера</span></div>
+            <h3>Поп-арт и ретро-вывеска</h3>
+            <p class="work-desc">Горчичный, бордовый и кобальт, наклонные карточки-полароиды, крупные плакатные блоки и слоган «Твой контур. Наша работа».</p>
+            <ul class="work-tags"><li>Поп-арт</li><li>Ретро-вывеска</li><li>Онлайн-запись</li><li>Яркие карточки</li></ul>
+            <div class="work-actions">
+              <a class="work-link" href="sites/kontur.html" target="_blank" rel="noopener">Открыть сайт →</a>
+              <span class="work-note">Независимый бренд · адаптив 390/1440</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Что внутри</p>
+          <h2 class="section-title" id="features-title">Не просто красивая обложка</h2>
+        </div>
+        <p class="section-note">В каждом из шести сайтов работает один и тот же набор нужных барбершопу сценариев.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature">
+          <span class="feature-num">01</span>
+          <h3>Онлайн-запись</h3>
+          <p>Адрес → услуга → конкретный мастер → дата и время. Свободные окна считаются сразу, занятые блокируются.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-num">02</span>
+          <h3>Примеры работ</h3>
+          <p>Галерея с фильтрами и лайтбоксом. Из карточки можно сразу перейти к записи на похожую услугу.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-num">03</span>
+          <h3>Цены и мастера</h3>
+          <p>Понятный прайс, надбавка за уровень мастера и точный итог в карточке визита до подтверждения.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-num">04</span>
+          <h3>Cookie и политики</h3>
+          <p>Баннер согласия, политика конфиденциальности и политика cookie в доступных модальных окнах.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Подход</p>
+          <h2 class="section-title" id="about-title">Как это собрано</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p><b>Чистый HTML, CSS и JavaScript.</b> Без конструкторов, тяжёлых библиотек и бэкенда: каждый сайт — один самодостаточный файл, который открывается офлайн и легко переносится на любой хостинг.</p>
+          <p>Запись работает в браузере и сохраняется в <b>localStorage</b>: можно выбрать адрес, мастера, дату и время, увидеть итоговую стоимость и получить номер брони. Для портфолио этого достаточно, а для продакшена подключается реальная форма или CRM.</p>
+          <p>Все бренды, имена мастеров, цены и контакты — демонстрационные. Фотографии примеров работ сгенерированы для портфолио.</p>
+          <ul class="stack-chips" aria-label="Технологии">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>localStorage</li><li>Без бэкенда</li><li>Адаптив 390 / 1440</li><li>Доступность с клавиатуры</li>
+          </ul>
+        </div>
+        <aside class="about-board" aria-label="Состав портфолио">
+          <h3>Портфолио в цифрах</h3>
+          <p>Шесть разных визуальных направлений — от уличного максимализма до ретро-поп-арта.</p>
+          <ul class="about-list">
+            <li><span>Сайтов в портфолио</span><strong>6</strong></li>
+            <li><span>Брендов барбершопов</span><strong>4</strong></li>
+            <li><span>Адресов в концептах</span><strong>11</strong></li>
+            <li><span>Мастеров в концептах</span><strong>21</strong></li>
+            <li><span>Общий движок записи</span><strong>1 · без зависимостей</strong></li>
+            <li><span>Внешние запросы</span><strong>0</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-title">Нужен сайт для барбершопа или другого дела?</h2>
+        <p>Смотрите исходники на GitHub или напишите — соберу концепт под ваш бренд: с записью, ценами, мастерами и нужным настроением.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://github.com/makas2008j" target="_blank" rel="noopener noreferrer">Написать на GitHub ↗</a>
+        <a class="btn" href="https://github.com/makas2008j/barber-portfolio" target="_blank" rel="noopener noreferrer">Исходники ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="Barber Portfolio — наверх">
+          <span class="logo-mark" aria-hidden="true">B/</span>
+          <span class="logo-text">Barber<br>Portfolio</span>
+        </a>
+        <p>Портфолио сайтов для барбершопов. Шесть концептов, четыре бренда и один вайб — делать понятно и с характером. Демо-проекты, 2026.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Работы</h4>
+        <a href="sites/looker-street-1-lime.html" target="_blank" rel="noopener">Looker Street · Уличный</a>
+        <a href="sites/looker-street-2-atelier.html" target="_blank" rel="noopener">Looker Street · Ателье</a>
+        <a href="sites/looker-street-3-neighbor.html" target="_blank" rel="noopener">Looker Street · Районный</a>
+        <a href="sites/britva.html" target="_blank" rel="noopener">БРИТВА</a>
+        <a href="sites/opora.html" target="_blank" rel="noopener">ОПОРА</a>
+        <a href="sites/kontur.html" target="_blank" rel="noopener">КОНТУР</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ссылки</h4>
+        <a href="#works">Все работы</a>
+        <a href="#features">Что внутри</a>
+        <a href="#about">Как это собрано</a>
+        <a href="https://github.com/makas2008j/barber-portfolio" target="_blank" rel="noopener noreferrer">GitHub репозитория ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Barber Portfolio. Демонстрационные проекты для портфолио.</p>
+      <p>6 сайтов · 4 бренда · 11 адресов · 21 мастер</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const nav = document.getElementById('siteNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+  const filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  const cards = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      const f = btn.getAttribute('data-filter');
+      cards.forEach(function (card) {
+        card.hidden = !(f === 'all' || card.getAttribute('data-cat') === f);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
